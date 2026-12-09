@@ -379,6 +379,27 @@
       .bio-sources ul { margin: 0; padding-inline-start: 18px; }
       .bio-sources li { font-size: .85rem; line-height: 2; }
       .bio-sources a { color: var(--primary); font-weight: 700; }
+
+      /* ===== Font size setting ===== */
+      html.fs-small { font-size: 14px; }
+      html.fs-large { font-size: 18px; }
+
+      /* ===== Settings ===== */
+      .set-group { margin-top: 16px; background: rgba(255,255,255,.03); border: 1px solid var(--player-line); border-radius: 18px; padding: 14px 16px; }
+      .set-group h3 { margin: 0 0 4px; font-size: .98rem; color: #fff; }
+      .set-group .set-desc { margin: 0 0 10px; color: var(--muted); font-size: .8rem; line-height: 1.7; }
+      .set-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+      .set-opt { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; min-height: 40px; }
+      .set-opt[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+      .set-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      .set-row .set-desc { margin: 0; }
+      .set-switch { flex: 0 0 auto; width: 56px; height: 32px; min-height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); position: relative; cursor: pointer; padding: 0; }
+      .set-switch .knob { position: absolute; top: 3px; inset-inline-start: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); transition: transform .2s ease, background .2s ease; }
+      .set-switch[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); }
+      .set-switch[aria-pressed="true"] .knob { background: var(--primary); transform: translateX(-24px); }
+      .btn.danger { color: #e79fb0; border-color: #6e3a49; background: transparent; }
+      .btn.danger.armed { background: #6e2438; color: #ffd9e2; border-color: #e79fb0; }
+      .set-note { margin: 10px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
     </style>
   </head>
   <body>
@@ -486,6 +507,10 @@
         <button class="tab-btn" data-tab="bio" aria-pressed="false">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></svg>
           سيرة الشيخ
+        </button>
+        <button class="tab-btn" data-tab="settings" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          الإعدادات
         </button>
       </div>
     </nav>
@@ -654,6 +679,69 @@
       </div>
     </section>
 
+    <!-- ===== Settings page ===== -->
+    <section class="ppage" id="setpage" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+      <div class="inner">
+        <button class="ppage-back" id="setBack">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          رجوع
+        </button>
+        <h2 id="setTitle">الإعدادات</h2>
+        <p class="bio-intro">إعدادات التطبيق — بتتحفظ على جهازك وبتتطبّق على طول.</p>
+
+        <div class="set-group">
+          <h3>حجم الخط</h3>
+          <p class="set-desc">بيغيّر حجم خط الواجهة كلها.</p>
+          <div class="set-opts" role="group" aria-label="حجم الخط">
+            <button class="set-opt" data-set-font="small" aria-pressed="false">صغير</button>
+            <button class="set-opt" data-set-font="medium" aria-pressed="true">متوسط</button>
+            <button class="set-opt" data-set-font="large" aria-pressed="false">كبير</button>
+          </div>
+        </div>
+
+        <div class="set-group">
+          <h3>سرعة التشغيل الافتراضية</h3>
+          <p class="set-desc">بتتطبّق تلقائيًا عند بدء أي تلاوة.</p>
+          <div class="set-opts" role="group" aria-label="سرعة التشغيل الافتراضية">
+            <button class="set-opt" data-set-speed="0.75" aria-pressed="false">0.75×</button>
+            <button class="set-opt" data-set-speed="1" aria-pressed="true">1×</button>
+            <button class="set-opt" data-set-speed="1.25" aria-pressed="false">1.25×</button>
+            <button class="set-opt" data-set-speed="1.5" aria-pressed="false">1.5×</button>
+          </div>
+        </div>
+
+        <div class="set-group">
+          <div class="set-row">
+            <div>
+              <h3>التشغيل التلقائي للتلاوة التالية</h3>
+              <p class="set-desc">لما التلاوة تخلص، يشغّل اللي بعدها في القائمة على طول.</p>
+            </div>
+            <button class="set-switch" id="setAutoplay" aria-pressed="true" aria-label="التشغيل التلقائي للتلاوة التالية"><span class="knob"></span></button>
+          </div>
+        </div>
+
+        <div class="set-group">
+          <h3>مؤقت النوم الافتراضي</h3>
+          <p class="set-desc">بيتفعّل تلقائيًا عند بدء التشغيل، وبيوقّف الصوت بعد المدة المختارة.</p>
+          <div class="set-opts" role="group" aria-label="مؤقت النوم الافتراضي">
+            <button class="set-opt" data-set-sleep="0" aria-pressed="true">بدون</button>
+            <button class="set-opt" data-set-sleep="10" aria-pressed="false">١٠ دقائق</button>
+            <button class="set-opt" data-set-sleep="20" aria-pressed="false">٢٠ دقيقة</button>
+            <button class="set-opt" data-set-sleep="30" aria-pressed="false">٣٠ دقيقة</button>
+            <button class="set-opt" data-set-sleep="45" aria-pressed="false">٤٥ دقيقة</button>
+            <button class="set-opt" data-set-sleep="60" aria-pressed="false">٦٠ دقيقة</button>
+          </div>
+        </div>
+
+        <div class="set-group">
+          <h3>مسح البيانات</h3>
+          <p class="set-desc">بيمسح المفضلة وعدد مرات تشغيل كل تلاوة من على الجهاز.</p>
+          <button class="btn danger" id="btnClearData"><span>مسح المفضلة وعدد مرات التشغيل</span></button>
+          <p class="set-note" id="clearNote"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Sleep timer sheet ===== -->
     <div class="sleep-sheet" id="sleepSheet" hidden>
       <div class="sleep-backdrop" id="sleepBackdrop"></div>
@@ -732,6 +820,22 @@
           if (pageTrack === i) syncFpFav();
           render();
         }
+
+        /* ===== App settings (saved on this device) ===== */
+        let settings = Object.assign(
+          { font: "medium", speed: 1, autoplay: true, sleep: 0 },
+          lsGet("leithy_settings_v1", {})
+        );
+        if (["small", "medium", "large"].indexOf(settings.font) < 0) settings.font = "medium";
+        if ([0.75, 1, 1.25, 1.5].indexOf(settings.speed) < 0) settings.speed = 1;
+        settings.autoplay = settings.autoplay !== false;
+        if ([0, 10, 20, 30, 45, 60].indexOf(settings.sleep) < 0) settings.sleep = 0;
+        function saveSettings() { lsSet("leithy_settings_v1", settings); }
+        function applyFontSetting() {
+          document.documentElement.classList.toggle("fs-small", settings.font === "small");
+          document.documentElement.classList.toggle("fs-large", settings.font === "large");
+        }
+        applyFontSetting();
 
         const UNKNOWN = "غير معلوم";
         const CATNAMES = { mojawwad: "المصحف المجود", radio: "تسجيلات الإذاعة", hafalat: "الحفلات", rare: "تلاوات نادرة" };
@@ -954,7 +1058,8 @@
           }
           audio.src = t.url;
           audio.volume = (sleepMode === "time" && sleepEndAt - Date.now() <= 10000) ? audio.volume : userVol;
-          audio.playbackRate = parseFloat(btnSpeed.textContent) || 1;
+          audio.playbackRate = settings.speed;
+          btnSpeed.textContent = settings.speed + "×";
           pTitle.textContent = t.title;
           pSrc.textContent = t.src;
           btnDl.href = t.url;
@@ -976,6 +1081,7 @@
           if (autoplay) {
             const p = audio.play();
             if (p) p.catch(() => { setPlayIcon("play"); setStatus("اضغط زر التشغيل للاستماع."); });
+            if (settings.sleep > 0 && sleepMode === null) setSleepMinutes(settings.sleep, arNum(settings.sleep) + " دقيقة");
           }
           if (ppage.classList.contains("open")) fillPage(i);
           render();
@@ -1116,8 +1222,8 @@
           seeking = false;
         });
 
-        audio.addEventListener("playing", () => { setPlayIcon("pause"); setStatus(""); render(); });
-        audio.addEventListener("pause", () => { setPlayIcon("play"); render(); });
+        audio.addEventListener("playing", () => { setPlayIcon("pause"); setStatus(""); render(); notifyNative(); });
+        audio.addEventListener("pause", () => { setPlayIcon("play"); render(); notifyNative(); });
         audio.addEventListener("waiting", () => setPlayIcon("load"));
         audio.addEventListener("loadedmetadata", () => { if (isFinite(audio.duration)) { tDur.textContent = fmt(audio.duration); fpDur.textContent = fmt(audio.duration); } });
         audio.addEventListener("timeupdate", () => {
@@ -1131,12 +1237,20 @@
             clearSleep();
             setPlayIcon("play");
             setStatus("انتهت التلاوة — مؤقت النوم أوقف التشغيل ولم ينتقل إلى تلاوة أخرى.");
+            notifyNative();
+            render();
+            return;
+          }
+          if (!settings.autoplay) {
+            setPlayIcon("play");
+            setStatus("انتهت التلاوة — التشغيل التلقائي للتلاوة التالية متوقّف من الإعدادات.");
+            notifyNative();
             render();
             return;
           }
           const pos = view.indexOf(current);
           if (pos >= 0 && pos < view.length - 1) loadTrack(view[pos + 1], true);
-          else { setPlayIcon("play"); setStatus("انتهت التلاوة — وكانت الأخيرة في القائمة الحالية."); render(); }
+          else { setPlayIcon("play"); setStatus("انتهت التلاوة — وكانت الأخيرة في القائمة الحالية."); notifyNative(); render(); }
         });
         audio.addEventListener("error", () => {
           if (current >= 0) { setPlayIcon("play"); setStatus("تعذّر تشغيل هذه التلاوة الآن — تحقق من الاتصال وحاول مجددًا."); }
@@ -1145,8 +1259,43 @@
           try {
             navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
             navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+            navigator.mediaSession.setActionHandler("play", () => { if (current >= 0) audio.play().catch(() => {}); });
+            navigator.mediaSession.setActionHandler("pause", () => audio.pause());
           } catch (e) { /* ignore */ }
         }
+
+        /* ===== Native bridge (Android notification & lock-screen controls) =====
+           No visible UI. On web (no AndroidBridge) this changes nothing. */
+        function notifyNative() {
+          if (current < 0) return;
+          const playing = !audio.paused && !audio.ended;
+          try {
+            if (window.AndroidBridge && window.AndroidBridge.onState) {
+              window.AndroidBridge.onState(JSON.stringify({ title: TRACKS[current].title, playing: playing }));
+            }
+          } catch (e) { /* ignore */ }
+          if ("mediaSession" in navigator) {
+            try {
+              navigator.mediaSession.metadata = new MediaMetadata({
+                title: TRACKS[current].title,
+                artist: "الشيخ محمد الليثي",
+                album: TRACKS[current].src
+              });
+              navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+            } catch (e) { /* ignore */ }
+          }
+        }
+        window.__nativeCmd = function (cmd) {
+          if (cmd === "next") { step(1); return; }
+          if (cmd === "prev") { step(-1); return; }
+          if (current < 0) {
+            if ((cmd === "play" || cmd === "toggle") && view.length) loadTrack(view[0], true);
+            return;
+          }
+          if (cmd === "play") audio.play().catch(() => {});
+          else if (cmd === "pause") audio.pause();
+          else if (cmd === "toggle") { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); }
+        };
 
         listEl.addEventListener("click", (e) => {
           const el = e.target.closest("[data-act]");
@@ -1173,6 +1322,7 @@
         }
         function setTab(tab) {
           if (tab === "bio") { openBio(); return; }
+          if (tab === "settings") { openSettings(); return; }
           bottomTab = tab;
           if (tab === "fav") filter = "fav";
           else if (filter === "fav") filter = "all";
@@ -1193,6 +1343,80 @@
           if (view.length) loadTrack(view[0], true);
         });
         syncTabs();
+
+        /* ===== Settings page ===== */
+        const setpage = document.getElementById("setpage");
+        const setAutoplayBtn = document.getElementById("setAutoplay");
+        const clearBtn = document.getElementById("btnClearData");
+        const clearNote = document.getElementById("clearNote");
+        let clearArmed = false;
+        let clearArmTimer = null;
+        function syncSettingsUI() {
+          document.querySelectorAll("[data-set-font]").forEach(b =>
+            b.setAttribute("aria-pressed", b.getAttribute("data-set-font") === settings.font ? "true" : "false"));
+          document.querySelectorAll("[data-set-speed]").forEach(b =>
+            b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-set-speed")) === settings.speed ? "true" : "false"));
+          document.querySelectorAll("[data-set-sleep]").forEach(b =>
+            b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-set-sleep"), 10) === settings.sleep ? "true" : "false"));
+          setAutoplayBtn.setAttribute("aria-pressed", settings.autoplay ? "true" : "false");
+          clearNote.textContent = "عندك دلوقتي " + arNum(favs.size) + " تلاوة في المفضلة، وعدد مرات التشغيل متسجّل لـ" + arNum(Object.keys(playCounts).length) + " تلاوة.";
+        }
+        function openSettings() {
+          disarmClear();
+          syncSettingsUI();
+          setpage.classList.add("open");
+          document.body.style.overflow = "hidden";
+          setpage.scrollTop = 0;
+        }
+        function closeSettings() {
+          setpage.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+        document.getElementById("setBack").addEventListener("click", closeSettings);
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && setpage.classList.contains("open")) closeSettings(); });
+        document.querySelectorAll("[data-set-font]").forEach(b => b.addEventListener("click", () => {
+          settings.font = b.getAttribute("data-set-font");
+          saveSettings(); applyFontSetting(); syncSettingsUI();
+        }));
+        document.querySelectorAll("[data-set-speed]").forEach(b => b.addEventListener("click", () => {
+          settings.speed = parseFloat(b.getAttribute("data-set-speed"));
+          saveSettings();
+          audio.playbackRate = settings.speed;
+          btnSpeed.textContent = settings.speed + "×";
+          syncSettingsUI();
+        }));
+        document.querySelectorAll("[data-set-sleep]").forEach(b => b.addEventListener("click", () => {
+          settings.sleep = parseInt(b.getAttribute("data-set-sleep"), 10);
+          saveSettings(); syncSettingsUI();
+        }));
+        setAutoplayBtn.addEventListener("click", () => {
+          settings.autoplay = !settings.autoplay;
+          saveSettings(); syncSettingsUI();
+        });
+        function disarmClear() {
+          clearArmed = false;
+          if (clearArmTimer) { clearTimeout(clearArmTimer); clearArmTimer = null; }
+          clearBtn.classList.remove("armed");
+          clearBtn.querySelector("span").textContent = "مسح المفضلة وعدد مرات التشغيل";
+        }
+        clearBtn.addEventListener("click", () => {
+          if (!clearArmed) {
+            clearArmed = true;
+            clearBtn.classList.add("armed");
+            clearBtn.querySelector("span").textContent = "متأكد؟ دوس مرة كمان للمسح النهائي";
+            clearArmTimer = setTimeout(disarmClear, 5000);
+            return;
+          }
+          favs.clear();
+          saveFavs();
+          playCounts = {};
+          lsSet("leithy_plays_v1", playCounts);
+          if (pageTrack >= 0) syncFpFav();
+          disarmClear();
+          syncSettingsUI();
+          render();
+          setStatus("اتمسحت المفضلة وعدد مرات التشغيل.");
+        });
 
         /* ===== Floating volume control ===== */
         const volBtn = document.getElementById("volBtn");
